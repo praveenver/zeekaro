@@ -128,12 +128,17 @@ async def verify_otp(request: VerifyOTPRequest):
 async def get_appliances():
     """Get all appliances"""
     appliances = [
-        Appliance(id="1", name="AC", base_price=499, icon="❄️"),
-        Appliance(id="2", name="Refrigerator", base_price=399, icon="🧊"),
-        Appliance(id="3", name="Washing Machine", base_price=349, icon="🌀"),
-        Appliance(id="4", name="TV", base_price=449, icon="📺"),
-        Appliance(id="5", name="Microwave", base_price=299, icon="🔥"),
-        Appliance(id="6", name="RO / Water Purifier", base_price=249, icon="💧"),
+        Appliance(id="1", name="AC Repair", base_price=499, icon="❄️"),
+        Appliance(id="2", name="Washing Machine Repair", base_price=349, icon="🌀"),
+        Appliance(id="3", name="Refrigerator (Fridge) Repair", base_price=399, icon="🧊"),
+        Appliance(id="4", name="Microwave Repair", base_price=299, icon="🔥"),
+        Appliance(id="5", name="Geyser Repair", base_price=399, icon="♨️"),
+        Appliance(id="6", name="Water Purifier (RO) Repair", base_price=249, icon="💧"),
+        Appliance(id="7", name="Television Repair", base_price=449, icon="📺"),
+        Appliance(id="8", name="Gas Stove Repair", base_price=299, icon="🔥"),
+        Appliance(id="9", name="Camera Repair", base_price=599, icon="📷"),
+        Appliance(id="10", name="Fan Repair", base_price=199, icon="🌪️"),
+        Appliance(id="11", name="Inverter Repair", base_price=699, icon="🔋"),
     ]
     return appliances
 
