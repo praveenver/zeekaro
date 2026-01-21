@@ -99,7 +99,7 @@ export default function ApplianceDetailScreen() {
         <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
           <View style={styles.header}>
             <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-              <Ionicons name="arrow-back" size={24} color="#ffffff" />
+              <Ionicons name="arrow-back" size={24} color="#000000" />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Service Details</Text>
             <View style={styles.placeholder} />
@@ -153,7 +153,7 @@ export default function ApplianceDetailScreen() {
               <TextInput
                 style={styles.input}
                 placeholder="Enter your budget"
-                placeholderTextColor="#6b7280"
+                placeholderTextColor="#9ca3af"
                 keyboardType="number-pad"
                 value={budget}
                 onChangeText={setBudget}
@@ -187,7 +187,7 @@ export default function ApplianceDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
   },
   flex: {
     flex: 1,
@@ -200,9 +200,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#1f2937',
+    borderBottomColor: '#f3f4f6',
   },
   backButton: {
     padding: 8,
@@ -210,13 +210,13 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
   },
   placeholder: {
     width: 40,
   },
   applianceContainer: {
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     alignItems: 'center',
     padding: 32,
     marginBottom: 16,
@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: '#1f2937',
+    backgroundColor: '#f3f4f6',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -236,19 +236,19 @@ const styles = StyleSheet.create({
   applianceName: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#ffffff',
+    color: '#000000',
     marginBottom: 8,
     textAlign: 'center',
   },
   description: {
     fontSize: 14,
-    color: '#9ca3af',
+    color: '#6b7280',
     textAlign: 'center',
   },
   priceCard: {
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#1f2937',
+    borderColor: '#e5e7eb',
     borderRadius: 12,
     padding: 20,
     marginHorizontal: 16,
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   },
   priceLabel: {
     fontSize: 16,
-    color: '#9ca3af',
+    color: '#6b7280',
   },
   basePrice: {
     fontSize: 28,
@@ -271,13 +271,13 @@ const styles = StyleSheet.create({
   },
   priceNote: {
     fontSize: 12,
-    color: '#6b7280',
+    color: '#9ca3af',
     fontStyle: 'italic',
   },
   featuresContainer: {
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#1f2937',
+    borderColor: '#e5e7eb',
     borderRadius: 12,
     padding: 20,
     marginHorizontal: 16,
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
     marginBottom: 16,
   },
   feature: {
@@ -296,20 +296,20 @@ const styles = StyleSheet.create({
   },
   featureText: {
     fontSize: 14,
-    color: '#d1d5db',
+    color: '#4b5563',
     marginLeft: 12,
   },
   budgetContainer: {
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#1f2937',
+    borderColor: '#e5e7eb',
     borderRadius: 12,
     padding: 20,
     marginHorizontal: 16,
   },
   budgetHint: {
     fontSize: 14,
-    color: '#9ca3af',
+    color: '#6b7280',
     marginBottom: 16,
   },
   inputContainer: {
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
     borderColor: '#2563eb',
     borderRadius: 12,
     paddingHorizontal: 16,
-    backgroundColor: '#111111',
+    backgroundColor: '#ffffff',
   },
   currencySymbol: {
     fontSize: 20,
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 56,
     fontSize: 18,
-    color: '#ffffff',
+    color: '#000000',
     fontWeight: '600',
   },
   bottomContainer: {
@@ -339,10 +339,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#1f2937',
+    borderTopColor: '#f3f4f6',
   },
   button: {
     backgroundColor: '#2563eb',
