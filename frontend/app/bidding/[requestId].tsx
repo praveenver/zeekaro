@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   FlatList,
   Alert,
+  Animated,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -34,9 +35,8 @@ export default function BiddingScreen() {
   const [placingOrder, setPlacingOrder] = useState(false);
 
   useEffect(() => {
-    // Poll for bids every 2 seconds
     const interval = setInterval(fetchBids, 2000);
-    fetchBids(); // Initial fetch
+    fetchBids();
 
     return () => clearInterval(interval);
   }, []);
@@ -85,7 +85,6 @@ export default function BiddingScreen() {
 
       const data = await response.json();
       if (data.id) {
-        // Navigate to order confirmation
         router.replace({
           pathname: '/order-confirmation/[orderId]',
           params: { orderId: data.id },
@@ -98,75 +97,90 @@ export default function BiddingScreen() {
     }
   };
 
-  const renderBid = ({ item }: { item: TechnicianBid }) => {
+  const BidCard = ({ item }: { item: TechnicianBid }) => {
     const isSelected = selectedBid === item.id;
     const isPriceGood = item.price <= parseInt(userBudget as string);
+    const scaleAnim = useRef(new Animated.Value(1)).current;
+
+    const handlePress = () => {
+      Animated.sequence([
+        Animated.spring(scaleAnim, {
+          toValue: 0.95,
+          useNativeDriver: true,
+        }),
+        Animated.spring(scaleAnim, {
+          toValue: 1,
+          useNativeDriver: true,
+        }),
+      ]).start();
+      setSelectedBid(item.id);
+    };
 
     return (
-      <TouchableOpacity
-        style={[
-          styles.bidCard,
-          isSelected && styles.bidCardSelected,
-        ]}
-        onPress={() => setSelectedBid(item.id)}
-        activeOpacity={0.7}
-      >
-        {isSelected && (
-          <View style={styles.selectedBadge}>
-            <Ionicons name="checkmark-circle" size={24} color="#2563eb" />
-          </View>
-        )}
-
-        <View style={styles.bidHeader}>
-          <View style={styles.technicianInfo}>
-            <View style={styles.avatarContainer}>
-              <Ionicons name="person" size={24} color="#2563eb" />
+      <TouchableOpacity onPress={handlePress} activeOpacity={0.8}>
+        <Animated.View
+          style={[
+            styles.bidCard,
+            isSelected && styles.bidCardSelected,
+            { transform: [{ scale: scaleAnim }] },
+          ]}
+        >
+          {isSelected && (
+            <View style={styles.selectedBadge}>
+              <Ionicons name="checkmark-circle" size={24} color="#2563eb" />
             </View>
-            <View style={styles.technicianDetails}>
-              <Text style={styles.technicianName}>{item.technician_name}</Text>
-              <View style={styles.ratingContainer}>
-                <Ionicons name="star" size={16} color="#f59e0b" />
-                <Text style={styles.rating}>{item.rating}</Text>
-                <Text style={styles.ratingCount}>(245 reviews)</Text>
+          )}
+
+          <View style={styles.bidHeader}>
+            <View style={styles.technicianInfo}>
+              <View style={styles.avatarContainer}>
+                <Ionicons name="person" size={24} color="#2563eb" />
+              </View>
+              <View style={styles.technicianDetails}>
+                <Text style={styles.technicianName}>{item.technician_name}</Text>
+                <View style={styles.ratingContainer}>
+                  <Ionicons name="star" size={16} color="#f59e0b" />
+                  <Text style={styles.rating}>{item.rating}</Text>
+                  <Text style={styles.ratingCount}>(245 reviews)</Text>
+                </View>
               </View>
             </View>
           </View>
-        </View>
 
-        <View style={styles.bidDetails}>
-          <View style={styles.detailItem}>
-            <Ionicons name="cash-outline" size={20} color="#6b7280" />
-            <Text style={styles.detailLabel}>Price</Text>
-            <Text style={[styles.price, isPriceGood && styles.priceGood]}>
-              ₹{item.price}
-            </Text>
+          <View style={styles.bidDetails}>
+            <View style={styles.detailItem}>
+              <Ionicons name="cash-outline" size={20} color="#9ca3af" />
+              <Text style={styles.detailLabel}>Price</Text>
+              <Text style={[styles.price, isPriceGood && styles.priceGood]}>
+                ₹{item.price}
+              </Text>
+            </View>
+
+            <View style={styles.detailItem}>
+              <Ionicons name="time-outline" size={20} color="#9ca3af" />
+              <Text style={styles.detailLabel}>Arrival</Text>
+              <Text style={styles.detailValue}>{item.eta_minutes} mins</Text>
+            </View>
           </View>
 
-          <View style={styles.detailItem}>
-            <Ionicons name="time-outline" size={20} color="#6b7280" />
-            <Text style={styles.detailLabel}>Arrival</Text>
-            <Text style={styles.detailValue}>{item.eta_minutes} mins</Text>
-          </View>
-        </View>
-
-        {isPriceGood && (
-          <View style={styles.goodDealBadge}>
-            <Text style={styles.goodDealText}>Within your budget!</Text>
-          </View>
-        )}
+          {isPriceGood && (
+            <View style={styles.goodDealBadge}>
+              <Text style={styles.goodDealText}>Within your budget!</Text>
+            </View>
+          )}
+        </Animated.View>
       </TouchableOpacity>
     );
   };
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           onPress={() => router.back()}
           style={styles.backButton}
         >
-          <Ionicons name="arrow-back" size={24} color="#1f2937" />
+          <Ionicons name="arrow-back" size={24} color="#ffffff" />
         </TouchableOpacity>
         <View style={styles.headerContent}>
           <Text style={styles.headerTitle}>{applianceName}</Text>
@@ -194,7 +208,7 @@ export default function BiddingScreen() {
 
           <FlatList
             data={bids}
-            renderItem={renderBid}
+            renderItem={({ item }) => <BidCard item={item} />}
             keyExtractor={(item) => item.id}
             contentContainerStyle={styles.bidsList}
           />
@@ -207,6 +221,7 @@ export default function BiddingScreen() {
               ]}
               onPress={handlePlaceOrder}
               disabled={!selectedBid || placingOrder}
+              activeOpacity={0.8}
             >
               {placingOrder ? (
                 <ActivityIndicator color="#ffffff" />
@@ -224,16 +239,16 @@ export default function BiddingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
+    borderBottomColor: '#1f2937',
   },
   backButton: {
     padding: 8,
@@ -245,11 +260,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   headerSubtitle: {
     fontSize: 12,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 2,
   },
   placeholder: {
@@ -264,29 +279,29 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginTop: 16,
   },
   loadingSubtext: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 8,
     textAlign: 'center',
   },
   bidsHeader: {
     padding: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
+    borderBottomColor: '#1f2937',
   },
   bidsTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   bidsSubtitle: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 4,
   },
   bidsList: {
@@ -294,21 +309,22 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
   },
   bidCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 2,
-    borderColor: '#e5e7eb',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    borderColor: '#1f2937',
+    shadowColor: '#2563eb',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 6,
   },
   bidCardSelected: {
     borderColor: '#2563eb',
-    backgroundColor: '#eff6ff',
+    backgroundColor: '#0a0a0a',
+    shadowOpacity: 0.4,
   },
   selectedBadge: {
     position: 'absolute',
@@ -326,7 +342,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#dbeafe',
+    backgroundColor: '#1f2937',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -337,7 +353,7 @@ const styles = StyleSheet.create({
   technicianName: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 4,
   },
   ratingContainer: {
@@ -347,13 +363,13 @@ const styles = StyleSheet.create({
   rating: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginLeft: 4,
     marginRight: 4,
   },
   ratingCount: {
     fontSize: 12,
-    color: '#9ca3af',
+    color: '#6b7280',
   },
   bidDetails: {
     gap: 12,
@@ -364,25 +380,25 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginLeft: 8,
     flex: 1,
   },
   detailValue: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   price: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   priceGood: {
     color: '#10b981',
   },
   goodDealBadge: {
-    backgroundColor: '#d1fae5',
+    backgroundColor: '#064e3b',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
@@ -390,7 +406,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   goodDealText: {
-    color: '#065f46',
+    color: '#10b981',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -399,10 +415,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#e5e7eb',
+    borderTopColor: '#1f2937',
   },
   button: {
     backgroundColor: '#2563eb',
