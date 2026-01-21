@@ -9,7 +9,6 @@ import {
   Platform,
   Alert,
   ActivityIndicator,
-  Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -97,7 +96,7 @@ export default function LoginScreen() {
               <TextInput
                 style={styles.input}
                 placeholder="Enter 10-digit mobile number"
-                placeholderTextColor="#6b7280"
+                placeholderTextColor="#9ca3af"
                 keyboardType="phone-pad"
                 maxLength={10}
                 value={phone}
@@ -125,7 +124,7 @@ export default function LoginScreen() {
             <TextInput
               style={styles.input}
               placeholder="Enter 6-digit OTP"
-              placeholderTextColor="#6b7280"
+              placeholderTextColor="#9ca3af"
               keyboardType="number-pad"
               maxLength={6}
               value={otp}
@@ -158,7 +157,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
   },
   content: {
     flex: 1,
@@ -172,12 +171,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#ffffff',
+    color: '#000000',
     marginTop: 16,
   },
   subtitle: {
     fontSize: 16,
-    color: '#9ca3af',
+    color: '#6b7280',
     marginTop: 4,
   },
   form: {
@@ -186,35 +185,35 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
     marginBottom: 8,
   },
   hint: {
     fontSize: 14,
-    color: '#9ca3af',
+    color: '#6b7280',
     marginBottom: 12,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#374151',
+    borderColor: '#d1d5db',
     borderRadius: 12,
     marginBottom: 24,
     paddingHorizontal: 16,
-    backgroundColor: '#111111',
+    backgroundColor: '#ffffff',
   },
   prefix: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
     marginRight: 8,
   },
   input: {
     flex: 1,
     height: 56,
     fontSize: 16,
-    color: '#ffffff',
+    color: '#000000',
   },
   button: {
     backgroundColor: '#2563eb',

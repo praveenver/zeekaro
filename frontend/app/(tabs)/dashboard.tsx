@@ -72,16 +72,22 @@ export default function DashboardScreen() {
   const ApplianceCard = ({ item }: { item: Appliance }) => {
     const scaleAnim = useRef(new Animated.Value(1)).current;
     const borderAnim = useRef(new Animated.Value(0)).current;
+    const shadowAnim = useRef(new Animated.Value(1)).current;
 
     const handlePressIn = () => {
       Animated.parallel([
         Animated.spring(scaleAnim, {
-          toValue: 0.95,
+          toValue: 0.97,
           useNativeDriver: true,
         }),
         Animated.timing(borderAnim, {
           toValue: 1,
-          duration: 200,
+          duration: 150,
+          useNativeDriver: false,
+        }),
+        Animated.timing(shadowAnim, {
+          toValue: 1.5,
+          duration: 150,
           useNativeDriver: false,
         }),
       ]).start();
@@ -95,7 +101,12 @@ export default function DashboardScreen() {
         }),
         Animated.timing(borderAnim, {
           toValue: 0,
-          duration: 200,
+          duration: 150,
+          useNativeDriver: false,
+        }),
+        Animated.timing(shadowAnim, {
+          toValue: 1,
+          duration: 150,
           useNativeDriver: false,
         }),
       ]).start();
@@ -103,7 +114,7 @@ export default function DashboardScreen() {
 
     const borderColor = borderAnim.interpolate({
       inputRange: [0, 1],
-      outputRange: ['#1f2937', '#2563eb'],
+      outputRange: ['#000000', '#60a5fa'],
     });
 
     return (
@@ -119,6 +130,10 @@ export default function DashboardScreen() {
             {
               transform: [{ scale: scaleAnim }],
               borderColor,
+              shadowOpacity: shadowAnim.interpolate({
+                inputRange: [1, 1.5],
+                outputRange: [0.08, 0.15],
+              }),
             },
           ]}
         >
@@ -170,31 +185,31 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 20,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#1f2937',
+    borderBottomColor: '#f3f4f6',
   },
   greeting: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#ffffff',
+    color: '#000000',
   },
   subgreeting: {
     fontSize: 14,
-    color: '#9ca3af',
+    color: '#6b7280',
     marginTop: 4,
   },
   profileButton: {
@@ -208,24 +223,25 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
+    borderColor: '#000000',
     padding: 20,
     margin: 8,
     alignItems: 'center',
-    shadowColor: '#2563eb',
+    shadowColor: '#000000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.08,
     shadowRadius: 8,
-    elevation: 8,
+    elevation: 4,
     minHeight: 160,
   },
   iconContainer: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#1f2937',
+    backgroundColor: '#f3f4f6',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -236,14 +252,14 @@ const styles = StyleSheet.create({
   applianceName: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
     textAlign: 'center',
     marginBottom: 8,
   },
   price: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#2563eb',
+    color: '#4b5563',
     marginBottom: 8,
   },
   arrowContainer: {
