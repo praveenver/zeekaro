@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function Index() {
   const router = useRouter();
@@ -9,16 +10,24 @@ export default function Index() {
     // Check if user is authenticated
     const checkAuth = async () => {
       try {
-        // For now, always redirect to auth
-        // In real app, check AsyncStorage for token
-        router.replace('/auth/login');
+        const token = await AsyncStorage.getItem('token');
+        if (token) {
+          router.replace('/(tabs)/dashboard');
+        } else {
+          router.replace('/auth/login');
+        }
       } catch (error) {
         console.error('Auth check error:', error);
         router.replace('/auth/login');
       }
     };
 
-    checkAuth();
+    // Small delay to ensure router is ready
+    const timeout = setTimeout(() => {
+      checkAuth();
+    }, 100);
+
+    return () => clearTimeout(timeout);
   }, []);
 
   return (
