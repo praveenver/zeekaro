@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
   ActivityIndicator,
+  Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -68,22 +69,71 @@ export default function DashboardScreen() {
     });
   };
 
-  const renderAppliance = ({ item }: { item: Appliance }) => (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={() => handleAppliancePress(item)}
-      activeOpacity={0.7}
-    >
-      <View style={styles.iconContainer}>
-        <Text style={styles.icon}>{item.icon}</Text>
-      </View>
-      <Text style={styles.applianceName}>{item.name}</Text>
-      <Text style={styles.price}>₹{item.base_price}</Text>
-      <View style={styles.arrowContainer}>
-        <Ionicons name="arrow-forward" size={20} color="#2563eb" />
-      </View>
-    </TouchableOpacity>
-  );
+  const ApplianceCard = ({ item }: { item: Appliance }) => {
+    const scaleAnim = useRef(new Animated.Value(1)).current;
+    const borderAnim = useRef(new Animated.Value(0)).current;
+
+    const handlePressIn = () => {
+      Animated.parallel([
+        Animated.spring(scaleAnim, {
+          toValue: 0.95,
+          useNativeDriver: true,
+        }),
+        Animated.timing(borderAnim, {
+          toValue: 1,
+          duration: 200,
+          useNativeDriver: false,
+        }),
+      ]).start();
+    };
+
+    const handlePressOut = () => {
+      Animated.parallel([
+        Animated.spring(scaleAnim, {
+          toValue: 1,
+          useNativeDriver: true,
+        }),
+        Animated.timing(borderAnim, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: false,
+        }),
+      ]).start();
+    };
+
+    const borderColor = borderAnim.interpolate({
+      inputRange: [0, 1],
+      outputRange: ['#1f2937', '#2563eb'],
+    });
+
+    return (
+      <TouchableOpacity
+        onPress={() => handleAppliancePress(item)}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        activeOpacity={1}
+      >
+        <Animated.View
+          style={[
+            styles.card,
+            {
+              transform: [{ scale: scaleAnim }],
+              borderColor,
+            },
+          ]}
+        >
+          <View style={styles.iconContainer}>
+            <Text style={styles.icon}>{item.icon}</Text>
+          </View>
+          <Text style={styles.applianceName}>{item.name}</Text>
+          <Text style={styles.price}>₹{item.base_price}</Text>
+          <View style={styles.arrowContainer}>
+            <Ionicons name="arrow-forward" size={20} color="#2563eb" />
+          </View>
+        </Animated.View>
+      </TouchableOpacity>
+    );
+  };
 
   if (loading) {
     return (
@@ -107,7 +157,7 @@ export default function DashboardScreen() {
 
       <FlatList
         data={appliances}
-        renderItem={renderAppliance}
+        renderItem={({ item }) => <ApplianceCard item={item} />}
         keyExtractor={(item) => item.id}
         numColumns={2}
         contentContainerStyle={styles.grid}
@@ -120,31 +170,31 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 20,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
+    borderBottomColor: '#1f2937',
   },
   greeting: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   subgreeting: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 4,
   },
   profileButton: {
@@ -158,23 +208,24 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderRadius: 16,
+    borderWidth: 2,
     padding: 20,
     margin: 8,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowColor: '#2563eb',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
     minHeight: 160,
   },
   iconContainer: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#eff6ff',
+    backgroundColor: '#1f2937',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -183,9 +234,9 @@ const styles = StyleSheet.create({
     fontSize: 32,
   },
   applianceName: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     textAlign: 'center',
     marginBottom: 8,
   },

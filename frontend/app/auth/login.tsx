@@ -9,6 +9,7 @@ import {
   Platform,
   Alert,
   ActivityIndicator,
+  Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -65,11 +66,8 @@ export default function LoginScreen() {
 
       const data = await response.json();
       if (data.token) {
-        // Save token and user info
         await AsyncStorage.setItem('token', data.token);
         await AsyncStorage.setItem('user', JSON.stringify(data.user));
-        
-        // Navigate to dashboard
         router.replace('/(tabs)/dashboard');
       }
     } catch (error) {
@@ -99,6 +97,7 @@ export default function LoginScreen() {
               <TextInput
                 style={styles.input}
                 placeholder="Enter 10-digit mobile number"
+                placeholderTextColor="#6b7280"
                 keyboardType="phone-pad"
                 maxLength={10}
                 value={phone}
@@ -110,6 +109,7 @@ export default function LoginScreen() {
               style={[styles.button, loading && styles.buttonDisabled]}
               onPress={handleSendOTP}
               disabled={loading}
+              activeOpacity={0.8}
             >
               {loading ? (
                 <ActivityIndicator color="#ffffff" />
@@ -125,6 +125,7 @@ export default function LoginScreen() {
             <TextInput
               style={styles.input}
               placeholder="Enter 6-digit OTP"
+              placeholderTextColor="#6b7280"
               keyboardType="number-pad"
               maxLength={6}
               value={otp}
@@ -135,6 +136,7 @@ export default function LoginScreen() {
               style={[styles.button, loading && styles.buttonDisabled]}
               onPress={handleVerifyOTP}
               disabled={loading}
+              activeOpacity={0.8}
             >
               {loading ? (
                 <ActivityIndicator color="#ffffff" />
@@ -156,7 +158,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
   },
   content: {
     flex: 1,
@@ -170,12 +172,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: '#000000',
     marginTop: 16,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 4,
   },
   form: {
@@ -184,35 +186,35 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 8,
   },
   hint: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginBottom: 12,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#d1d5db',
+    borderColor: '#374151',
     borderRadius: 12,
     marginBottom: 24,
     paddingHorizontal: 16,
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#111111',
   },
   prefix: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginRight: 8,
   },
   input: {
     flex: 1,
     height: 56,
     fontSize: 16,
-    color: '#1f2937',
+    color: '#ffffff',
   },
   button: {
     backgroundColor: '#2563eb',
