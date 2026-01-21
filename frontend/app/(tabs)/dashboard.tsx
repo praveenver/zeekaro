@@ -70,46 +70,22 @@ export default function DashboardScreen() {
   };
 
   const ApplianceCard = ({ item }: { item: Appliance }) => {
-    const scaleAnim = useRef(new Animated.Value(1)).current;
     const borderAnim = useRef(new Animated.Value(0)).current;
-    const shadowAnim = useRef(new Animated.Value(1)).current;
 
     const handlePressIn = () => {
-      Animated.parallel([
-        Animated.spring(scaleAnim, {
-          toValue: 0.97,
-          useNativeDriver: true,
-        }),
-        Animated.timing(borderAnim, {
-          toValue: 1,
-          duration: 150,
-          useNativeDriver: false,
-        }),
-        Animated.timing(shadowAnim, {
-          toValue: 1.5,
-          duration: 150,
-          useNativeDriver: false,
-        }),
-      ]).start();
+      Animated.timing(borderAnim, {
+        toValue: 1,
+        duration: 150,
+        useNativeDriver: false,
+      }).start();
     };
 
     const handlePressOut = () => {
-      Animated.parallel([
-        Animated.spring(scaleAnim, {
-          toValue: 1,
-          useNativeDriver: true,
-        }),
-        Animated.timing(borderAnim, {
-          toValue: 0,
-          duration: 150,
-          useNativeDriver: false,
-        }),
-        Animated.timing(shadowAnim, {
-          toValue: 1,
-          duration: 150,
-          useNativeDriver: false,
-        }),
-      ]).start();
+      Animated.timing(borderAnim, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: false,
+      }).start();
     };
 
     const borderColor = borderAnim.interpolate({
@@ -122,28 +98,24 @@ export default function DashboardScreen() {
         onPress={() => handleAppliancePress(item)}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
-        activeOpacity={1}
+        activeOpacity={0.95}
+        style={styles.cardWrapper}
       >
         <Animated.View
           style={[
             styles.card,
             {
-              transform: [{ scale: scaleAnim }],
               borderColor,
-              shadowOpacity: shadowAnim.interpolate({
-                inputRange: [1, 1.5],
-                outputRange: [0.08, 0.15],
-              }),
             },
           ]}
         >
           <View style={styles.iconContainer}>
             <Text style={styles.icon}>{item.icon}</Text>
           </View>
-          <Text style={styles.applianceName}>{item.name}</Text>
+          <Text style={styles.applianceName} numberOfLines={2}>{item.name}</Text>
           <Text style={styles.price}>₹{item.base_price}</Text>
           <View style={styles.arrowContainer}>
-            <Ionicons name="arrow-forward" size={20} color="#2563eb" />
+            <Ionicons name="arrow-forward" size={18} color="#2563eb" />
           </View>
         </Animated.View>
       </TouchableOpacity>
