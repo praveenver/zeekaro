@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ActivityIndicator,
   RefreshControl,
+  Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -107,7 +108,7 @@ export default function OrdersScreen() {
 
       <View style={styles.orderDetails}>
         <View style={styles.detailRow}>
-          <Ionicons name="person" size={16} color="#6b7280" />
+          <Ionicons name="person" size={16} color="#9ca3af" />
           <Text style={styles.detailText}>{item.technician_name}</Text>
           <View style={styles.ratingContainer}>
             <Ionicons name="star" size={14} color="#f59e0b" />
@@ -116,12 +117,12 @@ export default function OrdersScreen() {
         </View>
 
         <View style={styles.detailRow}>
-          <Ionicons name="cash" size={16} color="#6b7280" />
+          <Ionicons name="cash" size={16} color="#9ca3af" />
           <Text style={styles.detailText}>₹{item.final_price}</Text>
         </View>
 
         <View style={styles.detailRow}>
-          <Ionicons name="time" size={16} color="#6b7280" />
+          <Ionicons name="time" size={16} color="#9ca3af" />
           <Text style={styles.detailText}>ETA: {item.eta_minutes} mins</Text>
         </View>
       </View>
@@ -154,7 +155,7 @@ export default function OrdersScreen() {
 
       {orders.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Ionicons name="receipt-outline" size={64} color="#d1d5db" />
+          <Ionicons name="receipt-outline" size={64} color="#374151" />
           <Text style={styles.emptyText}>No orders yet</Text>
           <Text style={styles.emptySubtext}>Your orders will appear here</Text>
         </View>
@@ -164,7 +165,13 @@ export default function OrdersScreen() {
           renderItem={renderOrder}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.list}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#2563eb"
+            />
+          }
         />
       )}
     </SafeAreaView>
@@ -174,38 +181,40 @@ export default function OrdersScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   header: {
     padding: 20,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
+    borderBottomColor: '#1f2937',
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   list: {
     padding: 16,
   },
   orderCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
+    borderWidth: 2,
+    borderColor: '#1f2937',
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowColor: '#2563eb',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 6,
   },
   orderHeader: {
     flexDirection: 'row',
@@ -221,7 +230,7 @@ const styles = StyleSheet.create({
   applianceName: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginLeft: 8,
   },
   statusBadge: {
@@ -244,7 +253,7 @@ const styles = StyleSheet.create({
   },
   detailText: {
     fontSize: 14,
-    color: '#4b5563',
+    color: '#d1d5db',
     marginLeft: 8,
     flex: 1,
   },
@@ -255,12 +264,12 @@ const styles = StyleSheet.create({
   rating: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginLeft: 4,
   },
   orderDate: {
     fontSize: 12,
-    color: '#9ca3af',
+    color: '#6b7280',
   },
   emptyContainer: {
     flex: 1,
@@ -271,12 +280,12 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 16,
   },
   emptySubtext: {
     fontSize: 14,
-    color: '#9ca3af',
+    color: '#6b7280',
     marginTop: 8,
   },
 });

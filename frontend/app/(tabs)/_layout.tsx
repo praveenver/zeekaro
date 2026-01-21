@@ -7,13 +7,14 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: '#2563eb',
-        tabBarInactiveTintColor: '#9ca3af',
+        tabBarInactiveTintColor: '#6b7280',
         tabBarStyle: {
+          backgroundColor: '#000000',
+          borderTopWidth: 1,
+          borderTopColor: '#1f2937',
           height: 60,
           paddingBottom: 8,
           paddingTop: 8,
-          borderTopWidth: 1,
-          borderTopColor: '#e5e7eb',
         },
       }}
     >
