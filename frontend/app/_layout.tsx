@@ -1,9 +1,9 @@
 import { Stack } from 'expo-router';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { View } from 'react-native';
 
 export default function RootLayout() {
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <View style={{ flex: 1 }}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="auth/login" />
@@ -12,6 +12,6 @@ export default function RootLayout() {
         <Stack.Screen name="bidding/[requestId]" />
         <Stack.Screen name="order-confirmation/[orderId]" />
       </Stack>
-    </GestureHandlerRootView>
+    </View>
   );
 }
