@@ -74,7 +74,6 @@ export default function ApplianceDetailScreen() {
 
       const data = await response.json();
       if (data.id) {
-        // Navigate to bidding screen
         router.push({
           pathname: '/bidding/[requestId]',
           params: {
@@ -98,16 +97,14 @@ export default function ApplianceDetailScreen() {
         style={styles.flex}
       >
         <ScrollView style={styles.flex} contentContainerStyle={styles.scrollContent}>
-          {/* Header */}
           <View style={styles.header}>
             <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-              <Ionicons name="arrow-back" size={24} color="#1f2937" />
+              <Ionicons name="arrow-back" size={24} color="#ffffff" />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Service Details</Text>
             <View style={styles.placeholder} />
           </View>
 
-          {/* Appliance Info */}
           <View style={styles.applianceContainer}>
             <View style={styles.iconContainer}>
               <Text style={styles.icon}>{icon}</Text>
@@ -116,7 +113,6 @@ export default function ApplianceDetailScreen() {
             <Text style={styles.description}>Professional repair service at your doorstep</Text>
           </View>
 
-          {/* Price Info */}
           <View style={styles.priceCard}>
             <View style={styles.priceRow}>
               <Text style={styles.priceLabel}>Base Service Price</Text>
@@ -127,7 +123,6 @@ export default function ApplianceDetailScreen() {
             </Text>
           </View>
 
-          {/* Features */}
           <View style={styles.featuresContainer}>
             <Text style={styles.sectionTitle}>What's Included</Text>
             <View style={styles.feature}>
@@ -148,7 +143,6 @@ export default function ApplianceDetailScreen() {
             </View>
           </View>
 
-          {/* Budget Input */}
           <View style={styles.budgetContainer}>
             <Text style={styles.sectionTitle}>Your Budget</Text>
             <Text style={styles.budgetHint}>
@@ -159,6 +153,7 @@ export default function ApplianceDetailScreen() {
               <TextInput
                 style={styles.input}
                 placeholder="Enter your budget"
+                placeholderTextColor="#6b7280"
                 keyboardType="number-pad"
                 value={budget}
                 onChangeText={setBudget}
@@ -167,12 +162,12 @@ export default function ApplianceDetailScreen() {
           </View>
         </ScrollView>
 
-        {/* Bottom Button */}
         <View style={styles.bottomContainer}>
           <TouchableOpacity
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleSendBidRequest}
             disabled={loading}
+            activeOpacity={0.8}
           >
             {loading ? (
               <ActivityIndicator color="#ffffff" />
@@ -192,7 +187,7 @@ export default function ApplianceDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   flex: {
     flex: 1,
@@ -205,9 +200,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
+    borderBottomColor: '#1f2937',
   },
   backButton: {
     padding: 8,
@@ -215,13 +210,13 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   placeholder: {
     width: 40,
   },
   applianceContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     alignItems: 'center',
     padding: 32,
     marginBottom: 16,
@@ -230,7 +225,7 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: '#eff6ff',
+    backgroundColor: '#1f2937',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -241,17 +236,22 @@ const styles = StyleSheet.create({
   applianceName: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 8,
+    textAlign: 'center',
   },
   description: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     textAlign: 'center',
   },
   priceCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
+    borderWidth: 1,
+    borderColor: '#1f2937',
+    borderRadius: 12,
     padding: 20,
+    marginHorizontal: 16,
     marginBottom: 16,
   },
   priceRow: {
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   },
   priceLabel: {
     fontSize: 16,
-    color: '#6b7280',
+    color: '#9ca3af',
   },
   basePrice: {
     fontSize: 28,
@@ -271,18 +271,22 @@ const styles = StyleSheet.create({
   },
   priceNote: {
     fontSize: 12,
-    color: '#9ca3af',
+    color: '#6b7280',
     fontStyle: 'italic',
   },
   featuresContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
+    borderWidth: 1,
+    borderColor: '#1f2937',
+    borderRadius: 12,
     padding: 20,
+    marginHorizontal: 16,
     marginBottom: 16,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 16,
   },
   feature: {
@@ -292,16 +296,20 @@ const styles = StyleSheet.create({
   },
   featureText: {
     fontSize: 14,
-    color: '#4b5563',
+    color: '#d1d5db',
     marginLeft: 12,
   },
   budgetContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
+    borderWidth: 1,
+    borderColor: '#1f2937',
+    borderRadius: 12,
     padding: 20,
+    marginHorizontal: 16,
   },
   budgetHint: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginBottom: 16,
   },
   inputContainer: {
@@ -311,7 +319,7 @@ const styles = StyleSheet.create({
     borderColor: '#2563eb',
     borderRadius: 12,
     paddingHorizontal: 16,
-    backgroundColor: '#eff6ff',
+    backgroundColor: '#111111',
   },
   currencySymbol: {
     fontSize: 20,
@@ -323,7 +331,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 56,
     fontSize: 18,
-    color: '#1f2937',
+    color: '#ffffff',
     fontWeight: '600',
   },
   bottomContainer: {
@@ -331,10 +339,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#e5e7eb',
+    borderTopColor: '#1f2937',
   },
   button: {
     backgroundColor: '#2563eb',
