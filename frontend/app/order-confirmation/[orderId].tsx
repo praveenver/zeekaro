@@ -83,7 +83,6 @@ export default function OrderConfirmationScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Success Icon */}
         <View style={styles.successContainer}>
           <View style={styles.successIconContainer}>
             <Ionicons name="checkmark-circle" size={80} color="#10b981" />
@@ -94,18 +93,17 @@ export default function OrderConfirmationScreen() {
           </Text>
         </View>
 
-        {/* Order Details */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Service Details</Text>
           <View style={styles.detailCard}>
             <View style={styles.detailRow}>
-              <Ionicons name="construct" size={20} color="#6b7280" />
+              <Ionicons name="construct" size={20} color="#9ca3af" />
               <Text style={styles.detailLabel}>Appliance</Text>
               <Text style={styles.detailValue}>{order.appliance_name}</Text>
             </View>
 
             <View style={styles.detailRow}>
-              <Ionicons name="person" size={20} color="#6b7280" />
+              <Ionicons name="person" size={20} color="#9ca3af" />
               <Text style={styles.detailLabel}>Technician</Text>
               <Text style={styles.detailValue}>{order.technician_name}</Text>
             </View>
@@ -117,20 +115,19 @@ export default function OrderConfirmationScreen() {
             </View>
 
             <View style={styles.detailRow}>
-              <Ionicons name="time" size={20} color="#6b7280" />
+              <Ionicons name="time" size={20} color="#9ca3af" />
               <Text style={styles.detailLabel}>ETA</Text>
               <Text style={styles.detailValue}>{order.eta_minutes} minutes</Text>
             </View>
 
             <View style={[styles.detailRow, styles.priceRow]}>
-              <Ionicons name="cash" size={20} color="#6b7280" />
+              <Ionicons name="cash" size={20} color="#9ca3af" />
               <Text style={styles.detailLabel}>Total Price</Text>
               <Text style={styles.priceValue}>₹{order.final_price}</Text>
             </View>
           </View>
         </View>
 
-        {/* Status Timeline */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Order Status</Text>
           <View style={styles.timelineCard}>
@@ -179,7 +176,6 @@ export default function OrderConfirmationScreen() {
           </View>
         </View>
 
-        {/* Info Card */}
         <View style={styles.infoCard}>
           <Ionicons name="information-circle" size={24} color="#2563eb" />
           <Text style={styles.infoText}>
@@ -188,11 +184,11 @@ export default function OrderConfirmationScreen() {
         </View>
       </ScrollView>
 
-      {/* Bottom Buttons */}
       <View style={styles.bottomContainer}>
         <TouchableOpacity
           style={styles.secondaryButton}
           onPress={() => router.push('/(tabs)/orders')}
+          activeOpacity={0.8}
         >
           <Text style={styles.secondaryButtonText}>View All Orders</Text>
         </TouchableOpacity>
@@ -200,6 +196,7 @@ export default function OrderConfirmationScreen() {
         <TouchableOpacity
           style={styles.primaryButton}
           onPress={() => router.push('/(tabs)/dashboard')}
+          activeOpacity={0.8}
         >
           <Text style={styles.primaryButtonText}>Back to Home</Text>
         </TouchableOpacity>
@@ -211,7 +208,7 @@ export default function OrderConfirmationScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   scrollContent: {
     paddingBottom: 120,
@@ -220,26 +217,26 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#000000',
   },
   errorText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 16,
   },
   successContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     padding: 32,
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
+    borderBottomColor: '#1f2937',
   },
   successIconContainer: {
     marginBottom: 16,
@@ -247,13 +244,13 @@ const styles = StyleSheet.create({
   successTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 8,
     textAlign: 'center',
   },
   successSubtitle: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     textAlign: 'center',
   },
   section: {
@@ -262,11 +259,13 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 12,
   },
   detailCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
+    borderWidth: 2,
+    borderColor: '#1f2937',
     borderRadius: 12,
     padding: 16,
   },
@@ -275,7 +274,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f3f4f6',
+    borderBottomColor: '#1f2937',
   },
   priceRow: {
     borderBottomWidth: 0,
@@ -284,14 +283,14 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginLeft: 12,
     flex: 1,
   },
   detailValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
   },
   priceValue: {
     fontSize: 20,
@@ -299,7 +298,9 @@ const styles = StyleSheet.create({
     color: '#2563eb',
   },
   timelineCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
+    borderWidth: 2,
+    borderColor: '#1f2937',
     borderRadius: 12,
     padding: 16,
   },
@@ -311,7 +312,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#d1d5db',
+    backgroundColor: '#374151',
     marginRight: 16,
   },
   timelineDotActive: {
@@ -323,33 +324,33 @@ const styles = StyleSheet.create({
   timelineTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1f2937',
+    color: '#ffffff',
     marginBottom: 2,
   },
   timelineTime: {
     fontSize: 12,
-    color: '#9ca3af',
+    color: '#6b7280',
   },
   timelineLine: {
     width: 2,
     height: 24,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: '#1f2937',
     marginLeft: 5,
     marginVertical: 4,
   },
   infoCard: {
     flexDirection: 'row',
-    backgroundColor: '#eff6ff',
+    backgroundColor: '#0c1e3a',
     margin: 16,
     padding: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#bfdbfe',
+    borderColor: '#1e40af',
   },
   infoText: {
     flex: 1,
     fontSize: 14,
-    color: '#1e40af',
+    color: '#93c5fd',
     marginLeft: 12,
     lineHeight: 20,
   },
@@ -358,10 +359,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#000000',
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#e5e7eb',
+    borderTopColor: '#1f2937',
     flexDirection: 'row',
     gap: 12,
   },
