@@ -8,7 +8,6 @@ import {
   SafeAreaView,
   ActivityIndicator,
   RefreshControl,
-  Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -108,7 +107,7 @@ export default function OrdersScreen() {
 
       <View style={styles.orderDetails}>
         <View style={styles.detailRow}>
-          <Ionicons name="person" size={16} color="#9ca3af" />
+          <Ionicons name="person" size={16} color="#6b7280" />
           <Text style={styles.detailText}>{item.technician_name}</Text>
           <View style={styles.ratingContainer}>
             <Ionicons name="star" size={14} color="#f59e0b" />
@@ -117,12 +116,12 @@ export default function OrdersScreen() {
         </View>
 
         <View style={styles.detailRow}>
-          <Ionicons name="cash" size={16} color="#9ca3af" />
+          <Ionicons name="cash" size={16} color="#6b7280" />
           <Text style={styles.detailText}>₹{item.final_price}</Text>
         </View>
 
         <View style={styles.detailRow}>
-          <Ionicons name="time" size={16} color="#9ca3af" />
+          <Ionicons name="time" size={16} color="#6b7280" />
           <Text style={styles.detailText}>ETA: {item.eta_minutes} mins</Text>
         </View>
       </View>
@@ -155,7 +154,7 @@ export default function OrdersScreen() {
 
       {orders.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Ionicons name="receipt-outline" size={64} color="#374151" />
+          <Ionicons name="receipt-outline" size={64} color="#d1d5db" />
           <Text style={styles.emptyText}>No orders yet</Text>
           <Text style={styles.emptySubtext}>Your orders will appear here</Text>
         </View>
@@ -181,40 +180,40 @@ export default function OrdersScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
   },
   header: {
     padding: 20,
-    backgroundColor: '#000000',
+    backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#1f2937',
+    borderBottomColor: '#f3f4f6',
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#ffffff',
+    color: '#000000',
   },
   list: {
     padding: 16,
   },
   orderCard: {
-    backgroundColor: '#000000',
-    borderWidth: 2,
-    borderColor: '#1f2937',
+    backgroundColor: '#ffffff',
+    borderWidth: 1,
+    borderColor: '#000000',
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
-    shadowColor: '#2563eb',
+    shadowColor: '#000000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    elevation: 6,
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 4,
   },
   orderHeader: {
     flexDirection: 'row',
@@ -230,7 +229,7 @@ const styles = StyleSheet.create({
   applianceName: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
     marginLeft: 8,
   },
   statusBadge: {
@@ -253,7 +252,7 @@ const styles = StyleSheet.create({
   },
   detailText: {
     fontSize: 14,
-    color: '#d1d5db',
+    color: '#4b5563',
     marginLeft: 8,
     flex: 1,
   },
@@ -264,12 +263,12 @@ const styles = StyleSheet.create({
   rating: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#ffffff',
+    color: '#000000',
     marginLeft: 4,
   },
   orderDate: {
     fontSize: 12,
-    color: '#6b7280',
+    color: '#9ca3af',
   },
   emptyContainer: {
     flex: 1,
@@ -280,12 +279,12 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#9ca3af',
+    color: '#6b7280',
     marginTop: 16,
   },
   emptySubtext: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#9ca3af',
     marginTop: 8,
   },
 });
